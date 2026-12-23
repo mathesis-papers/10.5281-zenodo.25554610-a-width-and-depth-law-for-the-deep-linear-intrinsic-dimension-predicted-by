@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "note.tex",
+      "bytes": 12270,
+      "sha256": "cf43590db815c01646e06412bfb7636ea4d4ba42fc78da19d7c01d2f3bb5884d"
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 1737,
+      "sha256": "efa753f61a6a098897666e9ff77bf5411d58799d0685c6089c89aa34502041b8"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 1566,
+      "sha256": "883c662a3afa8e7e6dd7655d00661871e49efe85c1d61ba5562dc4e0a28874ab"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 1769,
+      "sha256": "f59979b52c54f6baa4218dfd80aac0cc9e33224db522bf17073967e774cba39d"
+    }
+  ]
+}

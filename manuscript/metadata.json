@@ -1,0 +1,23 @@
+{
+  "id": "araya-kutyniok-li-maly-singh-intrinsic-dimension",
+  "revision": 2,
+  "problem_ids": [
+    "araya-kutyniok-li-maly-singh-intrinsic-dimension"
+  ],
+  "topic": "Gaussian affine intersections of deep linear network fibers",
+  "title": "A width and depth law for the deep linear intrinsic dimension predicted by Araya, Kutyniok, Li, Maly and Singh",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We refute the width-independent prediction of Araya, Kutyniok, Li, Maly and Singh (arXiv:2610.39674v1, Section 4.1, p. 23, after Proposition 19) by constructing affine planes that miss a deep linear fiber with positive probability. For a nonzero target and hidden widths at least the input dimension D, the intrinsic dimension is D at even depth and one more than the smallest odd-indexed hidden width at odd depth. The upper bound comes from an odd map on a sphere, applied at a suitable layer of the matrix product.",
+  "summary": "For nonzero targets and hidden widths at least D, the Gaussian affine-intersection dimension is D at even depth and one plus the narrowest odd-indexed hidden width at odd depth. The latter quantity remains a lower bound for arbitrary positive widths at odd depth. This gives 31, 20 and 31 for the three architectures of Araya et al., Figure 3, under the nonzero-target hypothesis.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/519026826d4cb75ff4a59e8e77cb46afce22a42a/D5/S3/QuadraticForms/DeepLinearIntrinsicDimensionRefutation.lean"
+}

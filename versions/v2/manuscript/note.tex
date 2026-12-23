@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A width and depth law for the deep linear intrinsic dimension predicted by Araya, Kutyniok, Li, Maly and Singh},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Gaussian affine intersections; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A width and depth law for the deep linear intrinsic dimension predicted by Araya, Kutyniok, Li, Maly and Singh}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+\newcommand{\R}{\mathbb R}
+\newcommand{\di}{d_{\mathrm{int}}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We refute the width-independent prediction of Araya, Kutyniok, Li, Maly and Singh
+(arXiv:2610.39674v1, Section~4.1, p.~23, after Proposition~19) by constructing
+affine planes that miss a deep linear fiber with positive probability.
+For a nonzero target and hidden widths at least the input dimension $D$,
+the intrinsic dimension is $D$ at even depth and one more than the
+smallest odd-indexed hidden width at odd depth.
+The upper bound comes from an odd map on a sphere, applied at a suitable
+layer of the matrix product.
+\end{abstract}
+
+\section{The prediction and its scope}
+For a deep linear network with scalar output, Araya et al.\
+\cite[Section~4.1, p.~23, after Proposition~19]{A} write that
+\begin{quote}
+``numerical experiments suggest that $\di(\Theta)=D$ in the deep linear
+case independently of the width and depth of the network.''
+\end{quote}
+Version~2 retains this sentence \cite[p.~23]{B}. When the hidden layers
+are at least as wide as the input, the prediction holds precisely at even
+depth.
+
+We use Definitions~1--2 and (3) of \cite[p.~5]{A}. For a nonempty closed
+set $S\subset\R^p$, let $\di(S)$ be the least $d\in\{0,\ldots,p\}$ for which
+$G+V\R^d$ meets $S$ almost surely. All entries of $G\in\R^p$ and
+$V\in\R^{p\times d}$ are independent standard normals. The span is Haar
+distributed by rotation invariance. Projecting $G$ onto its orthogonal
+complement leaves the affine plane unchanged. At $d=0$ we get a point,
+and at $d=p$ the whole space almost surely. Using successive columns of
+one Gaussian matrix makes these planes nested, so hit probabilities
+increase weakly with $d$.
+
+\begin{theorem}\label{main}
+Let $L,D,M_1,\ldots,M_L$ be positive integers, $M_0=D$, $M_{L+1}=1$,
+and $0\ne u\in\R^D$. For real $M_{i-1}\times M_i$ matrices $A_i$ put
+\[
+ \Theta_u=\{(A_1,\ldots,A_{L+1}):A_1\cdots A_{L+1}=u\},
+ \qquad k=\min_{1\le j\le L,\ j\ {\rm odd}}M_j .
+\]
+If $M_i\ge D$ for $1\le i\le L$, the Gaussian affine-intersection
+dimension is
+\[
+ \di(\Theta_u)=
+ \begin{cases}
+ D &\text{if $L$ is even},\\
+ k+1 &\text{if $L$ is odd}.
+ \end{cases}
+\]
+For odd $L$ and arbitrary positive hidden widths,
+$\di(\Theta_u)\ge\max\{D,k+1\}$.
+\end{theorem}
+
+Here $A_i=W_i^\top$ for $i\le L$ and $A_{L+1}=a$ is the output weight.
+This is the bias-free fiber in \cite[(20), p.~22]{A}, in the
+$p=\sum_{i=1}^{L+1}M_{i-1}M_i$ coordinates of Theorem~17 there.
+That theorem gives $D\le\di(\Theta_u)\le D+\sum_{i=1}^L M_i$ for $u\ne0$.
+We use its lower bound throughout. Proposition~19 of \cite{A} shows
+that at $L=1$ a contained affine space cannot improve their upper bound.
+We study the product along the random plane itself.
+
+\section{Planes that miss the fiber}
+For $D=L=M_1=u=1$ the equation becomes $wa=1$. Goodfellow, Vinyals and
+Saxe \cite[p.~7, Figs.~9--10]{G} study this model along interpolation
+lines. A disjoint line also follows from Reichstein's conic result
+\cite[Theorem~1.1(i), p.~179]{R}, since $wa=z^2$ is a smooth projective
+conic. Here a line through $(g,h)$ with direction $(v,w')$ gives the
+quadratic $(g+tv)(h+tw')-1$ with discriminant
+\[
+ (gw'-hv)^2+4vw'.
+\]
+It is negative at $(0,0,1,-1)$ and throughout a neighborhood. Thus a
+Gaussian line misses with positive probability, and the full plane
+contains $(1,1)$. This gives dimension two.
+
+For the general odd-depth lower bound write $n=L+1$ and $e=u/\|u\|$.
+On a $k$-plane through zero we can arrange that
+\begin{equation}\label{negative}
+ A_1(z)\cdots A_n(z)=-e\|z\|^n,\qquad z\in\R^k .
+\end{equation}
+Indeed for each odd $j<n$ let $b_j$ be $z$ padded with zeros to
+length $M_j$. For even $i$ let $f_i$ be the first coordinate vector
+of $\R^{M_i}$, except that $f_0=-e$. Take consecutive pairs
+\[
+ A_j(z)=f_{j-1}b_j^\top,\qquad A_{j+1}(z)=b_j f_{j+1}^\top .
+\]
+Each pair contributes $\|z\|^2 f_{j-1}f_{j+1}^\top$.
+The factors depend linearly and jointly injectively on $z$.
+
+To control even unbounded $z$, write a perturbed affine product as
+$F(z)=\prod_{i=1}^n(C_i+B_i(z))$ with $B_i$ linear, in increasing order.
+On the compact hemisphere $s\ge0$, $s^2+\|z\|^2=1$, consider
+\[
+ e^\top\prod_{i=1}^n(sC_i+B_i(z))-\|u\|s^n .
+\]
+At the coefficients of \eqref{negative} this equals
+$-\|z\|^n-\|u\|s^n<0$. Its maximum stays negative under sufficiently
+small perturbations. Homogeneity now gives $e^\top F(z)<\|u\|$ for
+every $z$ by normalizing $(1,z)$. The coefficients have joint density
+positive everywhere. This open family of misses excludes $d=k$ and all
+smaller dimensions.
+
+\section{Almost sure intersection}
+Assume now that all hidden widths are at least $D$. On a random
+$d$-plane write the factors as $C_i+B_i(z)$, $z\in\R^d$, as above.
+Their constant and linear coefficients are independent standard normals.
+On the unit sphere $S^{d-1}$ define
+\[
+ Q_n(x)=1,\qquad Q_j(x)=B_{j+1}(x)Q_{j+1}(x)\in\R^{M_j}
+ \quad (j=n-1,\ldots,0).
+\]
+Thus $Q_0$ is the degree-$n$ part of the full product $F$.
+
+\paragraph{Regularity at the first vanishing factor.}
+Almost surely, simultaneously for $0\le j<n$, at any $x$ where
+$Q_{j+1}(x)\ne0$ and $Q_j(x)=0$, the differential of $Q_j$ on the sphere
+maps onto $\R^{M_j}$. To see this, fix the later factors and work on
+the open set where $Q_{j+1}\ne0$. Write $B=B_{j+1}$ and consider
+\[
+ (B,x)\longmapsto B(x)Q_{j+1}(x).
+\]
+Varying $B$ alone gives every output variation, since $x$ is a unit
+vector and $Q_{j+1}(x)\ne0$. The zero set is therefore a smooth manifold.
+Project it to the coefficient space of $B$. A tangent pair
+$(\dot B,h)$ satisfies
+$\dot B(x)Q_{j+1}(x)+dQ_j(x)h=0$.
+Hence the projection is surjective on tangent spaces exactly when
+$dQ_j(x)$ is onto. Sard's theorem makes its critical values a null set.
+The independent Gaussian coefficients avoid that set almost surely.
+Integrating over the later factors and taking the finite intersection
+gives the assertion. In particular, a first zero is impossible if
+$M_j>d-1$.
+
+\paragraph{Even depth.}
+Take $d=D$. A zero of $Q_0$ would have a largest index $j<n$ with
+$Q_j(x)=0$, impossible since $M_j\ge D$. As $n$ is odd, $Q_0$ is odd.
+For large $r$, the maps $r^{-n}(F(rx)-u)$ converge uniformly on the
+sphere to $Q_0(x)$. Straight-line interpolation therefore avoids zero.
+If $F$ missed $u$, normalizing $F(ry)-u$ on the unit ball would extend
+the normalized boundary map. Attaching the normalized interpolation
+on an outer annulus would extend $Q_0/\|Q_0\|$ over a ball with values
+in $S^{D-1}$. Reflect this extension to the opposite hemisphere by
+antipodal symmetry. The two halves agree on the equator by oddness,
+giving an odd map $S^D\to S^{D-1}$, contrary to Borsuk--Ulam.
+This includes $D=1$.
+
+\paragraph{Odd depth.}
+Take $d=k+1$ and choose odd $j$ with $M_j=k$. The map
+$Q_j:S^k\to\R^k$ is odd since $n-j$ is odd. By Borsuk--Ulam it has a
+zero. Let $r$ be the largest index below $n$ for which $Q_r$ has
+a zero anywhere on the sphere. Thus $r\ge j$. At such a zero $x$,
+$dQ_r(x)$ is onto by the regularity argument.
+
+The event that this index is $r$ depends only on $B_{r+1},\ldots,B_n$.
+Fix those factors and one such $x$. The unused matrices
+$B_1(x),\ldots,B_r(x)$ are independent standard Gaussian matrices.
+Their product has rank $D$ almost surely. Indeed, its first $D$ columns
+have determinant a nonzero polynomial in the entries, as seen by
+passing the first $D$ coordinates unchanged through each matrix.
+Consequently
+\[
+ dQ_0(x)=B_1(x)\cdots B_r(x)\,dQ_r(x)
+\]
+is onto, since all terms differentiating the earlier factors contain
+$Q_r(x)=0$. This conditioning argument needs only existence of a
+regular zero. For each fixed tail, failure at every zero implies
+failure at the one fixed above. These events are measurable since
+polynomial conditions with real quantifiers are semialgebraic.
+
+Finally let
+\[
+ H(s,y)=\prod_{i=1}^n(B_i(y)+sC_i)-s^nu,\qquad y\in S^k .
+\]
+At $(0,x)$ this vanishes and its $y$-differential is onto.
+The implicit function theorem in local coordinates gives a zero
+$(s,y(s))$ for every sufficiently small positive $s$. Dividing by
+$s^n$ yields $F(y(s)/s)=u$. This proves Theorem~\ref{main}.
+If a hidden width drops below $D$, a first zero there can have
+rank less than $D$ even after multiplication by all earlier factors.
+The lifting argument then gives no general upper bound of $k+1$.
+
+\section{Consequences}
+\begin{corollary}
+For $n\ge2$ and $u\in\R$, the Gaussian affine-intersection dimension
+of $\{x\in\R^n:x_1\cdots x_n=u\}$ is one for odd $n$ or zero $u$,
+and two otherwise.
+\end{corollary}
+\begin{proof}
+For nonzero $u$ put $D=M_1=\cdots=M_{n-1}=1$ and $L=n-1$
+in Theorem~\ref{main}. For $u=0$ the set is a union of coordinate
+hyperplanes, so the result follows from Lemmas~4 and 5(iii)
+of \cite[pp.~6--7]{A}.
+\end{proof}
+
+\begin{corollary}
+For any nonzero $u\in\R^{20}$ and $L=1,2,3$, respectively, the
+Gaussian affine-intersection dimensions of
+$\{(W_1,\dots,W_L,a):W_1^\top\cdots W_L^\top a=u\}$ are $31,20,31$,
+where $W_1\in\R^{30\times20}$, $W_i\in\R^{30\times30}$ for $2\le i\le L$
+and $a\in\R^{30}$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{main} with $D=20$ and $k=30$.
+\end{proof}
+
+These are the architectures of \cite[Section~7.2, Fig.~3, p.~32]{A}.
+The reported losses crossed $10^{-6}$ at dimension 20 or 21.
+A finite sample can miss the open set in Section~2, and an exact
+intersection requires zero loss. Thus the reported crossings can
+coexist with the larger odd-depth thresholds.
+
+\paragraph{Mathematical coverage.}
+The declaration \texttt{result} in the
+\href{https://github.com/the-omega-institute/trureturing/blob/519026826d4cb75ff4a59e8e77cb46afce22a42a/D5/S3/QuadraticForms/DeepLinearIntrinsicDimensionRefutation.lean}{pinned Lean file}
+refutes the universal prediction by excluding dimensions zero and one
+for $wa=1$. The exact value two and Theorem~\ref{main} with its
+corollaries have written proofs above. The accompanying
+\texttt{verify.py} checks the discriminant and selected matrix products
+in \eqref{negative} by exact arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{A}
+E.~Araya, G.~Kutyniok, W.~Li, J.~Maly and M.~Singh,
+\emph{Formalizing the Intrinsic Dimension of Objective Landscapes by a
+Generalized Notion of Co-dimension},
+\href{https://arxiv.org/abs/2610.39674v1}{arXiv:2610.39674v1} (29 October 2026).
+\bibitem{B}
+E.~Araya, G.~Kutyniok, W.~Li, J.~Maly and M.~Singh,
+\emph{Formalizing the Intrinsic Dimension of Objective Landscapes by a
+Generalized Notion of Co-dimension},
+\href{https://arxiv.org/abs/2610.39674v2}{arXiv:2610.39674v2} (17 November 2026).
+\bibitem{G}
+I.~J. Goodfellow, O.~Vinyals and A.~M. Saxe,
+\emph{Qualitatively Characterizing Neural Network Optimization Problems},
+ICLR 2015, \href{https://arxiv.org/abs/1412.6544v6}{arXiv:1412.6544v6}.
+\bibitem{R}
+Z.~B. Reichstein, \emph{On a Property of Real Plane Curves of Even Degree},
+Canad. Math. Bull. \textbf{62} (2019), 179--182.
+\href{https://doi.org/10.4153/CMB-2017-065-7}{doi:10.4153/CMB-2017-065-7}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

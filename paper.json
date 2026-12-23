@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 67852,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "c81610735f837195224418be136c53249f0bc1cfb764fa6b857f4c6a5e372a48",
+      "sha256": "c81610735f837195224418be136c53249f0bc1cfb764fa6b857f4c6a5e372a48"
+    },
+    "source": {
+      "bytes": 8875,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "28a5b00ff63494ecc32e47671149477dfbdae2a6a7ba634d1469aac4e1aadd0e",
+      "sha256": "28a5b00ff63494ecc32e47671149477dfbdae2a6a7ba634d1469aac4e1aadd0e"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We refute the width-independent prediction of Araya, Kutyniok, Li, Maly and Singh (arXiv:2610.39674v1, Section 4.1, p. 23, after Proposition 19) by constructing affine planes that miss a deep linear fiber with positive probability. For a nonzero target and hidden widths at least the input dimension D, the intrinsic dimension is D at even depth and one more than the smallest odd-indexed hidden width at odd depth. The upper bound comes from an odd map on a sphere, applied at a suitable layer of the matrix product.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "519026826d4cb75ff4a59e8e77cb46afce22a42a",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/519026826d4cb75ff4a59e8e77cb46afce22a42a/D5/S3/QuadraticForms/DeepLinearIntrinsicDimensionRefutation.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 67852,
+      "sha256": "c81610735f837195224418be136c53249f0bc1cfb764fa6b857f4c6a5e372a48",
+      "url": "/api/v1/collected-papers/araya-kutyniok-li-maly-singh-intrinsic-dimension/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-23T06:41:20.592536559Z",
+    "record": "araya-kutyniok-li-maly-singh-intrinsic-dimension",
+    "repository_name": "10.5281-zenodo.25554610-a-width-and-depth-law-for-the-deep-linear-intrinsic-dimension-predicted-by",
+    "source": {
+      "bytes": 8875,
+      "sha256": "28a5b00ff63494ecc32e47671149477dfbdae2a6a7ba634d1469aac4e1aadd0e",
+      "url": "/api/v1/collected-papers/araya-kutyniok-li-maly-singh-intrinsic-dimension/files/source?version=2"
+    },
+    "title": "A width and depth law for the deep linear intrinsic dimension predicted by Araya, Kutyniok, Li, Maly and Singh",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-23T06:41:20.592536559Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "araya-kutyniok-li-maly-singh-intrinsic-dimension"
+  }
+}
