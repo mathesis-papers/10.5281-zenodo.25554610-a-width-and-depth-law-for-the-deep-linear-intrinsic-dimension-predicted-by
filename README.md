@@ -5,13 +5,15 @@
 We refute the width-independent prediction of Araya, Kutyniok, Li, Maly and Singh (arXiv:2610.39674v1, Section 4.1, p. 23, after Proposition 19) by constructing affine planes that miss a deep linear fiber with positive probability. For a nonzero target and hidden widths at least the input dimension D, the intrinsic dimension is D at even depth and one more than the smallest odd-indexed hidden width at odd depth. The upper bound comes from an odd map on a sphere, applied at a suitable layer of the matrix product.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25554611](https://doi.org/10.5281/zenodo.25554611)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25554610](https://doi.org/10.5281/zenodo.25554610)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [araya-kutyniok-li-maly-singh-intrinsic-dimension](https://mathesis-omega-research.apps.chrono-ai.fun/papers/araya-kutyniok-li-maly-singh-intrinsic-dimension?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). A width and depth law for the deep linear intrinsic dimension predicted by Araya, Kutyniok, Li, Maly and Singh. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/araya-kutyniok-li-maly-singh-intrinsic-dimension?version=2
+Haobo Ma, Wenlin Zhang (2026). A width and depth law for the deep linear intrinsic dimension predicted by Araya, Kutyniok, Li, Maly and Singh. Mathesis, version 2. https://doi.org/10.5281/zenodo.25554611
 
 ## Statement progress
 
